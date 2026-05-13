@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temps sociaux à l'école maternelle – Recueil de pratiques</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bleu:      #1A3C6E;
+    --bleu-m:    #2563EB;
+    --bleu-lt:   #DBEAFE;
+    --vert:      #166534;
+    --vert-lt:   #DCFCE7;
+    --orange:    #EA580C;
+    --orange-lt: #FFF7ED;
+    --gris-dk:   #374151;
+    --gris:      #6B7280;
+    --gris-lt:   #F9FAFB;
+    --border:    #E5E7EB;
+    --warn:      #FEF9C3;
+    --shadow:    0 2px 16px rgba(26,60,110,.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #EEF2F9;
+    color: var(--gris-dk);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--bleu);
+    padding: 28px 40px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,.04) 18px,
+      rgba(255,255,255,.04) 36px
+    );
+  }
+  .header-inner {
+    max-width: 820px; margin: 0 auto; position: relative;
+  }
+  .institution {
+    font-size: 11px; font-weight: 500; letter-spacing: .12em;
+    color: rgba(255,255,255,.65); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .site-header h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    font-weight: 700; color: #fff;
+    line-height: 1.2; margin-bottom: 8px;
+  }
+  .site-header .subtitle {
+    font-size: 13px; color: rgba(255,255,255,.75);
+    font-weight: 300; font-style: italic;
+  }
+  .badge-reunion {
+    display: inline-block; margin-top: 14px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+    color: #fff; padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* ── INTRO ── */
+  .intro-band {
+    background: var(--warn);
+    border-bottom: 2px solid #FDE047;
+    padding: 14px 40px;
+    font-size: 12.5px;
+    color: #713F12;
+    text-align: center;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── SECTIONS ── */
+  .section {
+    background: #fff;
+    border-radius: 10px;
+    margin-top: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeUp .4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .section:nth-child(2) { animation-delay: .05s }
+  .section:nth-child(3) { animation-delay: .10s }
+  .section:nth-child(4) { animation-delay: .15s }
+  .section:nth-child(5) { animation-delay: .20s }
+  .section:nth-child(6) { animation-delay: .25s }
+  .section:nth-child(7) { animation-delay: .30s }
+
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 24px;
+    font-size: 13px; font-weight: 600; letter-spacing: .03em;
+    text-transform: uppercase; color: #fff;
+  }
+  .section-header.bleu    { background: var(--bleu); }
+  .section-header.bleu-m  { background: var(--bleu-m); }
+  .section-header.vert    { background: var(--vert); }
+  .section-header.orange  { background: var(--orange); }
+  .section-header.gris    { background: var(--gris-dk); }
+  .section-header .icon { font-size: 18px; }
+
+  .section-body { padding: 24px; }
+
+  /* ── GRILLE ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CHAMPS ── */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px; font-weight: 600; color: var(--bleu);
+    letter-spacing: .02em;
+  }
+  label .req { color: #EF4444; margin-left: 2px; }
+
+  input[type="text"],
+  input[type="number"],
+  select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px; color: var(--gris-dk);
+    background: var(--gris-lt);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 13px;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--bleu-m);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ── RADIO / CHECKBOX GROUP ── */
+  .choice-group {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+  }
+  .choice-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border: 1.5px solid var(--border);
+    border-radius: 6px; cursor: pointer; font-size: 13px;
+    background: var(--gris-lt); transition: all .2s;
+    user-select: none;
+  }
+  .choice-btn:hover { border-color: var(--bleu-m); background: var(--bleu-lt); }
+  .choice-btn input { display: none; }
+  .choice-btn.selected {
+    border-color: var(--bleu-m);
+    background: var(--bleu-lt); color: var(--bleu);
+    font-weight: 600;
+  }
+  .choice-btn.selected-green {
+    border-color: var(--vert);
+    background: var(--vert-lt); color: var(--vert);
+    font-weight: 600;
+  }
+  .check-mark { width: 16px; height: 16px; border-radius: 3px; border: 2px solid currentColor; display:flex; align-items:center; justify-content:center; flex-shrink: 0; }
+
+  /* ── ÉCHELLE ── */
+  .scale-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .scale-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--gris-lt); font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris-dk);
+  }
+  .scale-btn:hover { border-color: var(--orange); background: var(--orange-lt); }
+  .scale-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .scale-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--gris); margin-top: 4px; }
+
+  /* ── SIESTE CONDITIONNEL ── */
+  .sieste-details {
+    background: #FFFBEB; border: 1.5px dashed #FCD34D;
+    border-radius: 8px; padding: 20px;
+    margin-top: 16px;
+    display: none;
+  }
+  .sieste-details.visible { display: block; animation: fadeUp .3s ease; }
+
+  /* ── SEPARATEUR ── */
+  .sep { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* ── SUBMIT ── */
+  .submit-zone {
+    background: #fff; border-radius: 10px;
+    margin-top: 24px; box-shadow: var(--shadow);
+    padding: 28px 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .btn-submit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    background: var(--bleu); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 14px 48px; cursor: pointer;
+    transition: background .2s, transform .1s;
+    letter-spacing: .02em;
+  }
+  .btn-submit:hover { background: #142D52; }
+  .btn-submit:active { transform: scale(.98); }
+
+  .mention {
+    font-size: 11.5px; color: var(--gris); text-align: center;
+    font-style: italic; max-width: 540px;
+  }
+
+  /* ── CONFIRMATION ── */
+  .confirm-screen {
+    display: none; flex-direction: column; align-items: center;
+    text-align: center; padding: 60px 24px; gap: 16px;
+  }
+  .confirm-screen.visible { display: flex; }
+  .confirm-icon { font-size: 56px; animation: pop .4s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes pop { 0% { transform:scale(0) } 80% { transform:scale(1.15) } 100% { transform:scale(1) } }
+  .confirm-title { font-family: 'Source Serif 4', serif; font-size: 1.5rem; color: var(--vert); }
+  .confirm-msg { font-size: 14px; color: var(--gris); max-width: 460px; line-height: 1.6; }
+  .confirm-data {
+    background: var(--gris-lt); border-radius: 8px; padding: 16px 24px;
+    font-size: 12.5px; color: var(--gris-dk); text-align: left;
+    max-width: 500px; width: 100%; max-height: 300px; overflow-y: auto;
+    white-space: pre-wrap; font-family: monospace;
+  }
+  .btn-reset {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gris-lt); color: var(--bleu);
+    border: 1.5px solid var(--border); border-radius: 7px;
+    padding: 9px 24px; cursor: pointer; font-size: 13px; font-weight: 500;
+    transition: background .2s;
+  }
+  .btn-reset:hover { background: var(--bleu-lt); }
+
+  .error-msg {
+    color: #EF4444; font-size: 11px; margin-top: 3px; display: none;
+  }
+  .field.invalid input, .field.invalid select, .field.invalid textarea {
+    border-color: #EF4444;
+  }
+  .field.invalid .error-msg { display: block; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="institution">Académie de Guyane · DSDEN · Circonscription RMM · P/o IEN Mme BOICEL</p>
+    <h1>Les temps sociaux à l'école maternelle</h1>
+    <p class="subtitle">Recueil de pratiques professionnelles – Enseignants</p>
+    <span class="badge-reunion">📅 Réunion du mercredi 27 mai 2026 · EMPU Sainte-Ange Méthon</span>
+  </div>
+</header>
+
+<div class="intro-band">
+  ⚠️ Ce formulaire est à compléter <strong>avant le 23 mai 2026</strong>. Vos réponses nourriront la réunion et resteront anonymisées dans les synthèses partagées.
+</div>
+
+<div class="container">
+
+  <!-- FORMULAIRE PRINCIPAL -->
+  <form id="mainForm" novalidate>
+
+    <!-- 1. IDENTIFICATION -->
+    <div class="section">
+      <div class="section-header bleu">
+        <span class="icon">🏫</span> 1. Identification
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field" id="f-ecole">
+            <label>Nom de l'école <span class="req">*</span></label>
+            <input type="text" name="ecole" placeholder="ex. : École maternelle Victor Hugo" required>
+            <span class="error-msg">Ce champ est requis.</span>
+          </div>
+          <div class="field" id="f-nom">
+            <label>Nom de l'enseignant(e) <span class="req">*</span></label>
+            <input type="text" name="nom" placeholder="Nom et prénom" required>
+            <span class="error-msg">Ce champ est requis.</span>
+          </div>
+          <div class="field">
+            <label>Classe / Section</label>
+            <select name="classe">
+              <option value="">— Sélectionner —</option>
+              <option>PS</option>
+              <option>MS</option>
+              <option>GS</option>
+              <option>PS/MS</option>
+              <option>MS/GS</option>
+              <option>PS/MS/GS</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Effectif de la classe</label>
+            <input type="number" name="effectif" min="1" max="40" placeholder="ex. : 24">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TEMPS D'ACCUEIL -->
+    <div class="section">
+      <div class="section-header bleu-m">
+        <span class="icon">⏰</span> 2. Temps d'accueil
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Durée de l'accueil (en minutes)</label>
+            <input type="number" name="accueil_duree" min="0" max="60" placeholder="ex. : 15">
+          </div>
+          <div class="field">
+            <label>Heure de début</label>
+            <input type="text" name="accueil_heure" placeholder="ex. : 7h45">
+          </div>
+          <div class="field full">
+            <label>Organisation de l'accueil</label>
+            <textarea name="accueil_organisation" placeholder="Ex. : ateliers autonomes, coin bibliothèque, activités libres, accueil individualisé par l'ATSEM…"></textarea>
+          </div>
+          <div class="field full">
+            <label>Personnel présent lors de l'accueil</label>
+            <div class="choice-group" id="accueil-personnel">
+              <label class="choice-btn"><input type="checkbox" name="accueil_personnel" value="Enseignant"><span class="check-mark"></span>Enseignant(e)</label>
+              <label class="choice-btn"><input type="checkbox" name="accueil_personnel" value="ATSEM"><span class="check-mark"></span>ATSEM</label>
+              <label class="choice-btn"><input type="checkbox" name="accueil_personnel" value="Les deux"><span class="check-mark"></span>Les deux</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. RÉCRÉATIONS -->
+    <div class="section">
+      <div class="section-header bleu-m">
+        <span class="icon">🏃</span> 3. Récréations
+      </div>
+      <div class="section-body">
+        <div class="grid-3">
+          <div class="field">
+            <label>Nombre de récréations par jour</label>
+            <select name="recre_nb">
+              <option value="">—</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Durée par récréation (min)</label>
+            <input type="number" name="recre_duree" min="5" max="45" placeholder="ex. : 20">
+          </div>
+          <div class="field">
+            <label>Horaires habituels</label>
+            <input type="text" name="recre_horaires" placeholder="ex. : 9h45 et 15h15">
+          </div>
+          <div class="field full">
+            <label>Modalités d'encadrement</label>
+            <div class="choice-group" id="recre-encadrement">
+              <label class="choice-btn"><input type="checkbox" name="recre_encad" value="Enseignant"><span class="check-mark"></span>Enseignant(e)</label>
+              <label class="choice-btn"><input type="checkbox" name="recre_encad" value="ATSEM"><span class="check-mark"></span>ATSEM</label>
+              <label class="choice-btn"><input type="checkbox" name="recre_encad" value="Mixte"><span class="check-mark"></span>Mixte</label>
+              <label class="choice-btn"><input type="checkbox" name="recre_encad" value="Cour partagée"><span class="check-mark"></span>Cour partagée maternelle/élémentaire</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Activités proposées ou libres en récréation ?</label>
+            <textarea name="recre_activites" placeholder="Ex. : jeux libres, jeux d'eau, vélos, jeux symboliques, espace défini par ateliers…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. REPAS -->
+    <div class="section">
+      <div class="section-header vert">
+        <span class="icon">🍽</span> 4. Temps du repas
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Lieu du repas</label>
+            <div class="choice-group" id="repas-lieu">
+              <label class="choice-btn"><input type="radio" name="repas_lieu" value="Restaurant scolaire"><span></span>Restaurant scolaire</label>
+              <label class="choice-btn"><input type="radio" name="repas_lieu" value="Salle de classe"><span></span>Salle de classe</label>
+              <label class="choice-btn"><input type="radio" name="repas_lieu" value="Salle polyvalente"><span></span>Salle polyvalente</label>
+              <label class="choice-btn"><input type="radio" name="repas_lieu" value="Autre"><span></span>Autre</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Durée du repas (en minutes)</label>
+            <input type="number" name="repas_duree" min="15" max="90" placeholder="ex. : 45">
+          </div>
+          <div class="field full">
+            <label>Accompagnement pédagogique lors du repas</label>
+            <textarea name="repas_pedago" placeholder="Ex. : rituels de passage, apprentissage des usages sociaux, langage autour du repas, autonomie, discussions…"></textarea>
+          </div>
+          <div class="field full">
+            <label>Personnel présent au repas</label>
+            <div class="choice-group" id="repas-personnel">
+              <label class="choice-btn"><input type="checkbox" name="repas_personnel" value="ATSEM"><span class="check-mark"></span>ATSEM</label>
+              <label class="choice-btn"><input type="checkbox" name="repas_personnel" value="Enseignant"><span class="check-mark"></span>Enseignant(e)</label>
+              <label class="choice-btn"><input type="checkbox" name="repas_personnel" value="AESH"><span class="check-mark"></span>AESH</label>
+              <label class="choice-btn"><input type="checkbox" name="repas_personnel" value="Agents municipaux"><span class="check-mark"></span>Agents municipaux</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SIESTE / TEMPS DE REPOS -->
+    <div class="section">
+      <div class="section-header orange">
+        <span class="icon">💤</span> 5. Temps de repos / Sieste
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Pratiquez-vous un temps de sieste ou de repos dans votre classe ? <span class="req">*</span></label>
+          <div class="choice-group" id="sieste-oui-non">
+            <label class="choice-btn" id="btn-sieste-oui"><input type="radio" name="sieste_pratique" value="Oui">✅ Oui</label>
+            <label class="choice-btn" id="btn-sieste-non"><input type="radio" name="sieste_pratique" value="Non">❌ Non</label>
+            <label class="choice-btn" id="btn-sieste-partiel"><input type="radio" name="sieste_pratique" value="Partiel">⏳ Selon les élèves</label>
+          </div>
+        </div>
+
+        <!-- Détails conditionnels -->
+        <div class="sieste-details" id="sieste-details">
+          <div class="grid-2">
+            <div class="field">
+              <label>Sections concernées</label>
+              <div class="choice-group">
+                <label class="choice-btn"><input type="checkbox" name="sieste_sections" value="PS"><span class="check-mark"></span>PS</label>
+                <label class="choice-btn"><input type="checkbox" name="sieste_sections" value="MS"><span class="check-mark"></span>MS</label>
+                <label class="choice-btn"><input type="checkbox" name="sieste_sections" value="GS"><span class="check-mark"></span>GS</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Durée de la sieste (en minutes)</label>
+              <input type="number" name="sieste_duree" min="10" max="150" placeholder="ex. : 60">
+            </div>
+            <div class="field">
+              <label>Lieu</label>
+              <div class="choice-group">
+                <label class="choice-btn"><input type="radio" name="sieste_lieu" value="Dortoir dédié"><span></span>Dortoir dédié</label>
+                <label class="choice-btn"><input type="radio" name="sieste_lieu" value="Salle de classe"><span></span>Salle de classe</label>
+                <label class="choice-btn"><input type="radio" name="sieste_lieu" value="Autre"><span></span>Autre</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Horaires habituels</label>
+              <input type="text" name="sieste_horaires" placeholder="ex. : 13h00 – 14h30">
+            </div>
+            <div class="field full">
+              <label>Transition entre le réveil et les apprentissages</label>
+              <textarea name="sieste_transition" placeholder="Ex. : activité calme, motricité douce, temps de rassemblement, coins jeux progressifs…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- Impact perçu -->
+        <div class="field">
+          <label>Quel est l'impact perçu du temps de repos sur les apprentissages de vos élèves ?</label>
+          <div class="scale-row" id="impact-scale">
+            <span style="font-size:12px; color:var(--gris); margin-right:4px">Impact :</span>
+            <button type="button" class="scale-btn" data-val="1">1</button>
+            <button type="button" class="scale-btn" data-val="2">2</button>
+            <button type="button" class="scale-btn" data-val="3">3</button>
+            <button type="button" class="scale-btn" data-val="4">4</button>
+            <button type="button" class="scale-btn" data-val="5">5</button>
+          </div>
+          <div class="scale-legend" style="max-width:280px;margin-top:4px">
+            <span>1 = Négatif</span><span>5 = Très positif</span>
+          </div>
+          <input type="hidden" name="sieste_impact" id="sieste_impact" value="">
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="field full">
+          <label>Articulation sieste / temps d'enseignement : organisation générale de votre après-midi</label>
+          <textarea name="sieste_articulation" placeholder="Décrivez comment vous organisez votre séquence d'apprentissages après-midi en tenant compte du temps de repos…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CADRE RÉGLEMENTAIRE -->
+    <div class="section">
+      <div class="section-header gris">
+        <span class="icon">📋</span> 6. Cadre réglementaire & difficultés
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field full">
+            <label>Avez-vous connaissance du cadre réglementaire sur les temps sociaux en maternelle ?</label>
+            <div class="choice-group" id="cadre-connaissance">
+              <label class="choice-btn"><input type="radio" name="cadre_connu" value="Oui, bien"><span></span>Oui, bien</label>
+              <label class="choice-btn"><input type="radio" name="cadre_connu" value="Partiellement"><span></span>Partiellement</label>
+              <label class="choice-btn"><input type="radio" name="cadre_connu" value="Non"><span></span>Non</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Difficultés rencontrées dans l'organisation des temps sociaux</label>
+            <textarea name="difficultes" placeholder="Ex. : manque de personnel, locaux inadaptés, articulation avec les partenaires municipaux, gestion du bruit…"></textarea>
+          </div>
+          <div class="field full">
+            <label>Besoins de formation ou d'accompagnement</label>
+            <textarea name="besoins_formation" placeholder="Ex. : gestion des émotions, psychomotricité, aménagement du dortoir, approches pédagogiques autour du repas…"></textarea>
+          </div>
+          <div class="field full">
+            <label>Commentaires libres, questions, propositions</label>
+            <textarea name="commentaires" style="min-height:100px" placeholder="Tout ce que vous souhaitez partager sur ce sujet…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-zone" id="submit-zone">
+      <button type="submit" class="btn-submit">✉️ Envoyer mes réponses</button>
+      <p class="mention">Vos réponses seront transmises à votre directeur/directrice qui les centralisera pour la réunion du 27 mai. Aucune réponse individuelle ne sera publiée dans les supports de formation.</p>
+    </div>
+
+  </form>
+
+  <!-- CONFIRMATION -->
+  <div class="section confirm-screen" id="confirmScreen">
+    <span class="confirm-icon">✅</span>
+    <h2 class="confirm-title">Merci pour votre participation !</h2>
+    <p class="confirm-msg">Vos réponses ont bien été enregistrées. Votre directeur/directrice dispose maintenant de vos données pour préparer la réunion du 27 mai 2026.</p>
+    <pre class="confirm-data" id="confirmData"></pre>
+    <button class="btn-reset" onclick="resetForm()">↩ Saisir une nouvelle réponse</button>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ── Choix radio/checkbox animés ─────────────────────────────────────────
+document.querySelectorAll('.choice-group').forEach(group => {
+  const inputs = group.querySelectorAll('input');
+  inputs.forEach(inp => {
+    inp.addEventListener('change', () => {
+      if (inp.type === 'radio') {
+        group.querySelectorAll('.choice-btn').forEach(b => {
+          b.classList.remove('selected');
+        });
+      }
+      if (inp.checked) inp.closest('.choice-btn').classList.add('selected');
+      else inp.closest('.choice-btn').classList.remove('selected');
+
+      // Sieste conditionnel
+      if (inp.name === 'sieste_pratique') {
+        const details = document.getElementById('sieste-details');
+        details.classList.toggle('visible', inp.value !== 'Non');
+      }
+    });
+  });
+});
+
+// ── Échelle d'impact ─────────────────────────────────────────────────────
+document.querySelectorAll('.scale-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sieste_impact').value = btn.dataset.val;
+  });
+});
+
+// ── Validation & soumission ──────────────────────────────────────────────
+document.getElementById('mainForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Champs requis simples
+  ['f-ecole', 'f-nom'].forEach(id => {
+    const field = document.getElementById(id);
+    const inp = field.querySelector('input');
+    if (!inp.value.trim()) {
+      field.classList.add('invalid');
+      valid = false;
+    } else {
+      field.classList.remove('invalid');
+    }
+  });
+
+  if (!valid) {
+    document.querySelector('.field.invalid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // Collecte des données
+  const fd = new FormData(this);
+  const data = {};
+  fd.forEach((v, k) => {
+    if (data[k]) {
+      data[k] = Array.isArray(data[k]) ? [...data[k], v] : [data[k], v];
+    } else {
+      data[k] = v;
+    }
+  });
+
+  // Affichage confirmation
+  const summary = Object.entries(data)
+    .filter(([,v]) => v && v !== '')
+    .map(([k, v]) => `${k.replace(/_/g,' ')}: ${Array.isArray(v) ? v.join(', ') : v}`)
+    .join('\n');
+
+  document.getElementById('confirmData').textContent = summary;
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('submit-zone').style.display = 'none';
+  const cs = document.getElementById('confirmScreen');
+  cs.style.display = 'flex';
+  cs.classList.add('visible');
+  cs.scrollIntoView({ behavior: 'smooth' });
+});
+
+function resetForm() {
+  document.getElementById('mainForm').reset();
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sieste-details').classList.remove('visible');
+  document.getElementById('sieste_impact').value = '';
+  document.getElementById('mainForm').style.display = '';
+  document.getElementById('submit-zone').style.display = '';
+  const cs = document.getElementById('confirmScreen');
+  cs.style.display = 'none';
+  cs.classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
